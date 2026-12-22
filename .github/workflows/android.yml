@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-build-${{ github.ref }}
@@ -72,3 +72,18 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NAME="codex-qq-bridge-build${{ github.run_number }}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$NAME"
+          gh release create "build-${{ github.run_number }}" "$NAME" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "Codex-QQ-Bridge build ${{ github.run_number }}" \
+            --notes "Debug APK built from ${{ github.sha }}" \
+            --latest
