@@ -53,7 +53,7 @@ class BridgeClientTest {
         val client = serverClient(server, "   ")
         val result = client.health()
         assertTrue(result.ok)
-        val recorded = server.takeRequest(2, TimeUnit.SECONDS)
+        val recorded = requireNotNull(server.takeRequest(2, TimeUnit.SECONDS)) { "MockWebServer did not receive a request" }
         assertEquals("GET", recorded.method)
         assertNull(recorded.getHeader("Authorization"))
         assertEquals(1, server.requestCount)
@@ -68,7 +68,7 @@ class BridgeClientTest {
         val client = serverClient(server, "test-token")
         val result = client.sendMessage(BridgeMessageRequest("qq-alice", "hello", "qq", false))
         assertTrue(result.ok)
-        val recorded = server.takeRequest(2, TimeUnit.SECONDS)
+        val recorded = requireNotNull(server.takeRequest(2, TimeUnit.SECONDS)) { "MockWebServer did not receive a request" }
         assertEquals("POST", recorded.method)
         assertEquals("Bearer test-token", recorded.getHeader("Authorization"))
         assertTrue(recorded.getHeader("Content-Type")!!.startsWith("application/json"))
@@ -86,7 +86,7 @@ class BridgeClientTest {
         val client = serverClient(server, "test-token")
         val result = client.whitelist()
         assertTrue(result.ok)
-        val recorded = server.takeRequest(2, TimeUnit.SECONDS)
+        val recorded = requireNotNull(server.takeRequest(2, TimeUnit.SECONDS)) { "MockWebServer did not receive a request" }
         assertEquals("GET", recorded.method)
         assertEquals("Bearer test-token", recorded.getHeader("Authorization"))
         assertNull(recorded.getHeader("Content-Type"))
