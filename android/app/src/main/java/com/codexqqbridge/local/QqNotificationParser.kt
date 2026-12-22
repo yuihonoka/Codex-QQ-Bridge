@@ -15,7 +15,7 @@ object QqNotificationParser {
         if (!isQqPackage(event.packageName)) return null
         if (event.notification == null) return null
         val extras = event.notification.extras ?: return null
-        if (extras.getBoolean(Notification.EXTRA_GROUP_SUMMARY, false)) return null
+        if (extras.getBoolean("android.groupSummary", false)) return null
         val sender = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim().orEmpty()
         val text = (extras.getCharSequence(Notification.EXTRA_TEXT)
             ?: extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
