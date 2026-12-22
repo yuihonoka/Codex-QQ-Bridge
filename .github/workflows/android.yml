@@ -3,14 +3,14 @@ name: Android Build
 on:
   push:
     paths:
-      - "Codex-QQ-Bridge/android/**"
-      - "Codex-QQ-Bridge/build-linux.sh"
-      - "Codex-QQ-Bridge/.github/workflows/android.yml"
+      - "android/**"
+      - "build-linux.sh"
+      - ".github/workflows/android.yml"
   pull_request:
     paths:
-      - "Codex-QQ-Bridge/android/**"
-      - "Codex-QQ-Bridge/build-linux.sh"
-      - "Codex-QQ-Bridge/.github/workflows/android.yml"
+      - "android/**"
+      - "build-linux.sh"
+      - ".github/workflows/android.yml"
   workflow_dispatch:
 
 permissions:
@@ -46,15 +46,15 @@ jobs:
             platform-tools
 
       - name: Run unit tests
-        working-directory: Codex-QQ-Bridge/android
+        working-directory: android
         run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
 
       - name: Build debug APK
-        working-directory: Codex-QQ-Bridge/android
+        working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Inspect APK
-        working-directory: Codex-QQ-Bridge
+        working-directory: .
         run: |
           set -euo pipefail
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
@@ -69,6 +69,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: codex-qq-bridge-debug-apk
-          path: Codex-QQ-Bridge/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
