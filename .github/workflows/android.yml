@@ -1,0 +1,74 @@
+name: Android Build
+
+on:
+  push:
+    paths:
+      - "Codex-QQ-Bridge/android/**"
+      - "Codex-QQ-Bridge/build-linux.sh"
+      - "Codex-QQ-Bridge/.github/workflows/android.yml"
+  pull_request:
+    paths:
+      - "Codex-QQ-Bridge/android/**"
+      - "Codex-QQ-Bridge/build-linux.sh"
+      - "Codex-QQ-Bridge/.github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test and build APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platforms;android-35
+            build-tools;35.0.0
+            platform-tools
+
+      - name: Run unit tests
+        working-directory: Codex-QQ-Bridge/android
+        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Build debug APK
+        working-directory: Codex-QQ-Bridge/android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Inspect APK
+        working-directory: Codex-QQ-Bridge
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+          sha256sum "$APK"
+          if [ -x "${ANDROID_HOME}/build-tools/35.0.0/aapt2" ]; then
+            "${ANDROID_HOME}/build-tools/35.0.0/aapt2" dump badging "$APK" | sed -n '1,20p'
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-qq-bridge-debug-apk
+          path: Codex-QQ-Bridge/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

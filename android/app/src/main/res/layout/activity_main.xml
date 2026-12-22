@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Codex QQ Bridge"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="未连接" />
+
+        <Button
+            android:id="@+id/notificationPermissionButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="授权通知监听" />
+
+        <EditText
+            android:id="@+id/tokenInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="本地桥接 Token"
+            android:inputType="textPassword"
+            android:importantForAutofill="no" />
+
+        <Button
+            android:id="@+id/saveTokenButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存 Token 并连接" />
+
+        <Button
+            android:id="@+id/clearTokenButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="清除 Token" />
+
+        <Button
+            android:id="@+id/refreshWhitelistButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="刷新白名单" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/pauseButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="暂停" />
+            <Button
+                android:id="@+id/resumeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="恢复" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/interruptButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="中断任务" />
+            <Button
+                android:id="@+id/emergencyStopButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="紧急停止" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/clearEmergencyButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="解除紧急停止" />
+
+        <EditText
+            android:id="@+id/whitelistInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="联系人 ID（QQ 通知中的会话名）" />
+
+        <Button
+            android:id="@+id/addWhitelistButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="加入白名单" />
+
+        <Button
+            android:id="@+id/removeWhitelistButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="移出白名单" />
+
+        <TextView
+            android:id="@+id/whitelistText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="白名单：未加载" />
+
+        <TextView
+            android:id="@+id/logText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="日志：暂无"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

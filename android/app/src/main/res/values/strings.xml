@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Codex QQ Bridge</string>
+    <string name="service_label">Codex QQ 通知桥接</string>
+</resources>
